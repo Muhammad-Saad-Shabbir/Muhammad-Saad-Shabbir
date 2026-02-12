@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+    GNU Health: Phlebotomy Request Context Form
+
+    This form is displayed at the top of the Phlebotomy list view.
+    It provides always-visible filter fields for efficient sample handling.
+    Tab navigation is supported across all fields for keyboard-based workflow.
+-->
+<form>
+    <label name="from_date"/>
+    <field name="from_date"/>
+    <label name="to_date"/>
+    <field name="to_date"/>
+    <label name="health_center"/>
+    <field name="health_center"/>
+    <newline/>
+    <label name="visit_number"/>
+    <field name="visit_number"/>
+    <label name="sample_id"/>
+    <field name="sample_id"/>
+    <label name="patient_name"/>
+    <field name="patient_name"/>
+    <newline/>
+    <label name="test_name"/>
+    <field name="test_name" colspan="3"/>
+</form>

@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+    GNU Health: Phlebotomy Actions & Views Registration
+
+    Registers the PhlebotomyRequestContext model view and wires it into
+    the phlebotomy list action as the context model so the filter fields
+    appear at the top of the screen.
+-->
+<tryton>
+    <data>
+
+        <!-- Context form view for PhlebotomyRequestContext -->
+        <record model="ir.ui.view" id="view_phlebotomy_request_context_form">
+            <field name="model">gnuhealth.phlebotomy.request.context</field>
+            <field name="type">form</field>
+            <field name="name">phlebotomy_request_context_form</field>
+        </record>
+
+        <!--
+            Phlebotomy List Action (act_window)
+            This action opens the lab test requests in "draft" state
+            (pending phlebotomy) and attaches the context model so the
+            filter bar appears at the top.
+
+            If you already have an act_window for phlebotomy, merge the
+            context_model attribute into your existing record instead of
+            creating a duplicate.
+        -->
+        <record model="ir.action.act_window"
+                id="act_phlebotomy_request_list">
+            <field name="name">Phlebotomy</field>
+            <field name="res_model">gnuhealth.patient.lab.test</field>
+            <field name="context_model">gnuhealth.phlebotomy.request.context</field>
+            <field name="domain">[('state', '=', 'draft')]</field>
+        </record>
+
+        <!-- Tree view binding for the phlebotomy action -->
+        <record model="ir.action.act_window.view"
+                id="act_phlebotomy_request_list_view_tree">
+            <field name="sequence" eval="10"/>
+            <field name="view" ref="view_phlebotomy_request_tree"/>
+            <field name="act_window" ref="act_phlebotomy_request_list"/>
+        </record>
+
+        <!-- Form view binding for the phlebotomy action -->
+        <record model="ir.action.act_window.view"
+                id="act_phlebotomy_request_list_view_form">
+            <field name="sequence" eval="20"/>
+            <field name="view" ref="view_phlebotomy_request_form"/>
+            <field name="act_window" ref="act_phlebotomy_request_list"/>
+        </record>
+
+    </data>
+</tryton>
